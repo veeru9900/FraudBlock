@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+  <head>
+  	<title>Fake Product Identification</title>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
+	<link href='https://fonts.googleapis.com/css?family=Roboto:400,100,300,700' rel='stylesheet' type='text/css'>
+	<link rel="stylesheet" href="https://stackpath.bootstrapcdn.com/font-awesome/4.7.0/css/font-awesome.min.css">
+	<link rel="stylesheet" href="css/style.css">
+	<style>
+		/* Additional wallet connection styles */
+		#walletInfo {
+			display: none;
+			align-items: center;
+			gap: 10px;
+		}
+		#walletAddress {
+			font-size: 14px;
+			word-break: break-all;
+			color: #fff;
+			background: rgba(0,0,0,0.2);
+			padding: 5px 10px;
+			border-radius: 4px;
+			margin-top: 5px;
+			display: inline-block;
+		}
+		#connectWallet {
+			background: #4CAF50;
+			color: white;
+			border: none;
+			padding: 8px 15px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 14px;
+			transition: all 0.3s;
+		}
+		#connectWallet:hover {
+			background: #45a049;
+		}
+		#logoutBtn {
+			background: #f44336;
+			color: white;
+			border: none;
+			padding: 5px 10px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 12px;
+			margin-left: 10px;
+			transition: all 0.3s;
+		}
+		#logoutBtn:hover {
+			background: #d32f2f;
+		}
+		.role-selection {
+			text-align: center;
+			margin-top: 2rem;
+		}
+		.roles {
+			display: flex;
+			justify-content: center;
+			gap: 20px;
+			margin-top: 1rem;
+		}
+		.roles button {
+			background: #4CAF50;
+			color: white;
+			border: none;
+			padding: 10px 20px;
+			border-radius: 4px;
+			cursor: pointer;
+			font-size: 16px;
+			transition: all 0.3s;
+		}
+		.roles button:hover {
+			background: #45a049;
+		}
+		.hidden {
+			display: none !important;
+		}
+		.auth-container {
+    max-width: 500px;
+    margin: 2rem auto;
+    padding: 20px;
+    background: #fff;
+    border-radius: 8px;
+    box-shadow: 0 0 10px rgba(0,0,0,0.1);
+	align-items: center;
+  }
+  
+  .auth-form {
+    transition: all 0.3s ease;
+  }
+  
+  .form-group {
+    margin-bottom: 15px;
+  }
+  
+  .form-group label {
+    display: block;
+    margin-bottom: 5px;
+    font-weight: bold;
+  }
+  
+  .form-group input,
+  .form-group select {
+    width: 100%;
+    padding: 8px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+  }
+  
+  .auth-btn {
+    background: #4CAF50;
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 16px;
+    width: 100%;
+  }
+  
+  .auth-btn:hover {
+    background: #45a049;
+  }
+  
+  .auth-forms p {
+    text-align: center;
+    margin-top: 15px;
+  }
+  
+  .auth-forms a {
+    color: #4CAF50;
+    text-decoration: none;
+  }
+  
+  .auth-forms a:hover {
+    text-decoration: underline;
+  }
+
+  * {
+            box-sizing: border-box;
+            font-family: 'Arial', sans-serif;
+        }
+        body {
+            background-color: #f5f5f5;
+            margin: 0;
+            padding: 20px;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+			text-align: center;
+        }
+        .auth-container {
+            background-color: white;
+            border-radius: 10px;
+            box-shadow: 0 0 20px rgba(0, 0, 0, 0.1);
+            width: 100%;
+            max-width: 500px;
+            padding: 30px;
+			text-align: center;
+        }
+        .form-title {
+            text-align: center;
+            margin-bottom: 30px;
+            color: #333;
+        }
+        .form-group {
+            margin-bottom: 20px;
+        }
+        label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+			text-align: center;
+        }
+        input {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #ddd;
+            border-radius: 5px;
+            font-size: 16px;
+        }
+        button {
+            background-color: #4CAF50;
+            color: white;
+            border: none;
+            padding: 12px 20px;
+            border-radius: 5px;
+            cursor: pointer;
+            font-size: 16px;
+            width: 100%;
+            margin-top: 10px;
+        }
+        button:hover {
+            background-color: #45a049;
+        }
+        .toggle-form {
+            text-align: center;
+            margin-top: 20px;
+        }
+        .toggle-form a {
+            color: #4CAF50;
+            text-decoration: none;
+            cursor: pointer;
+        }
+        .toggle-form a:hover {
+            text-decoration: underline;
+        }
+        .error-message {
+            color: #f44336;
+            margin-top: 5px;
+            font-size: 14px;
+        }
+        .success-message {
+            color: #4CAF50;
+            margin-top: 10px;
+            text-align: center;
+        }
+        .back-button {
+            background-color: #f5f5f5;
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+/* Reset default margins and padding */
+body {
+  margin: 0;
+  padding: 20px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  min-height: 100vh;
+   justify-content: center;
+   text-align: center;
+ 
+}
+
+/* Make main title large and prominent */
+h1 {
+  font-size: 2.2rem;
+  text-align: center;
+  margin: 10px 0 5px 0;
+  font-weight: bold;
+}
+
+/* Style the subtitle */
+h2 {
+  font-size: 3rem;
+  text-align: center;
+  margin: 0 0 20px 0;
+  color: #555;
+}
+
+/* Style the Connect Wallet button */
+.connect-wallet {
+  margin: 15px 0;
+  padding: 10px 20px;
+  font-size: 1rem;
+}
+
+/* Style the navigation */
+nav {
+  margin: 15px 0;
+  text-align: center;
+}
+
+/* Position the welcome message properly */
+.welcome-message {
+  margin-top: 30px;
+  font-size: 0.8rem;
+  text-align: center;
+}
+
+
+/* Position the navigation bar higher */
+nav {
+  margin-top: 1rem;
+  margin-bottom: 3rem;
+  text-overflow: intial;
+  text-align: center;
+
+}
+
+/* Center "Welcome to Our Platform" in the middle of the page */
+.welcome-message {
+
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  font-size: 3rem;
+  text-align: center;
+  width: 100%;
+}
+
+/* Adjust the wallet connection button positioning */
+.connect-wallet {
+  margin: 4rem auto;
+  display: block;
+}
+body {
+  margin: 0;
+  min-height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+.navbar-brand {
+  font-size: 3rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  color: #333;
+  text-align: center;
+  margin-right: 2rem;
+  
+  /* No other positioning needed - flex parent handles it */
+}
+
+.navbar-brand span {
+  font-size: 1.2rem;
+  font-weight: 400;
+  text-transform: none;
+  display: block;
+  margin-top: 0.2rem;
+  letter-spacing: 0.5px;
+  color: #666;
+
+}
+
+/* Add this at the very end of your existing styles */
+body {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-start;
+  align-items: center;
+  padding-top: 50px;
+}
+
+.main-content {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  flex-grow: 1;
+  width: 100%;
+}
+
+h1 {
+  font-size: 3.5rem;
+  margin-bottom: 0.5rem;
+  text-align: center;
+}
+
+h2 {
+  font-size: 1.5rem;
+  margin-bottom: 2rem;
+  text-align: center;
+}
+
+.connect-wallet {
+  margin: 2rem 0;
+}
+
+nav {
+  margin: 2rem 0;
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+}
+
+.welcome-message {
+  margin-top: 3rem;
+  font-size: 2rem;
+  position: static;
+  transform: none;
+  width: auto;
+}
+
+  
+	</style>
+	</head>
+	<body>
+	<section class="ftco-section">
+		<div class="container-fluid px-md-5">
+			<div class="row justify-content-between">
+				<div class="col-md-8 order-md-last">
+					<div class="row">
+						<div class="col-md-6 text-center">
+							<a class="navbar-brand" href="index.html">Fake Product Identification <span>through Blockchain</span></a>
+							<button id="connectWallet">Connect Wallet</button>
+							<div id="walletInfo">
+								<p>Connected: <span id="walletAddress"></span></p>
+								<button id="logoutBtn">Logout</button>
+							</div>
+						</div>
+						<div class="col-md-6 d-md-flex justify-content-end mb-md-0 mb-3">
+							<form action="#" class="searchform order-lg-last">
+			          
+			        		</form>
+						</div>
+					</div>
+				</div>
+				<div class="col-md-4 d-flex">
+					<div class="social-media">
+		    		
+	        		</div>
+				</div>
+			</div>
+		</div>
+		<nav class="navbar navbar-expand-lg navbar-dark ftco_navbar bg-dark ftco-navbar-light" id="ftco-navbar">
+	    <div class="container-fluid">
+	    
+	      <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#ftco-nav" aria-controls="ftco-nav" aria-expanded="false" aria-label="Toggle navigation">
+	        <span class="fa fa-bars"></span> Menu
+	      </button>
+	      <div class="collapse navbar-collapse" id="ftco-nav">
+	        <ul class="navbar-nav m-auto">
+	        	<li class="nav-item"><a href="index.html" class="nav-link">Home</a></li>
+			  
+	        	<li class="nav-item"><a href="login.html" class="nav-link">login</a></li>
+	          	<li class="nav-item"><a href="signup.html" class="nav-link">Signup</a></li>
+	        </ul>
+	      </div>
+	    </div>
+	  </nav>
+    <!-- END nav -->
+
+	<!--</section>
+
+	<div class="container-fluid px-md-5">
+		<div class="row justify-content-between">
+			<div class="col-md-12 order-md-last">
+				<div class="row">
+					<div class="col-md-12 text-center">
+						<a class="navbar-brand" href="index.html">WELCOME</a>
+						<div class="role-selection">
+							<h2>Select Your Role</h2>
+							<div class="roles">
+								<button onclick="location.href='manufacturer.html'">Manufacturer</button>
+								<button onclick="location.href='seller.html'">Seller</button>
+								<button onclick="location.href='consumer.html'">Consumer</button>
+							</div>
+						</div>
+					</div>
+					<div class="col-md-6 d-md-flex justify-content-end mb-md-0 mb-3">
+						<form action="#" class="searchform order-lg-last">
+				  
+						</form>
+					</div>
+				</div>
+			</div>
+			<div class="col-md-4 d-flex">
+				<div class="social-media">
+				
+				</div>
+			</div>
+		</div>
+	</div>
+
+-->
+	
+           <div class="welcome-container">
+        <h2 class="welcome-title">Welcome to Our Platform</h1>
+        
+	
+
+
+
+	<script src="js/jquery.min.js"></script>
+	<script src="js/bootstrap.min.js"></script>
+	<script src="js/main.js"></script>
+	<script src="js/web3.min.js"></script>
+	<script src="js/truffle-contract.js"></script>
+	
+	<script>
+		// Wallet Connection Logic
+		document.addEventListener('DOMContentLoaded', () => {
+			const connectWalletBtn = document.getElementById('connectWallet');
+			const logoutBtn = document.getElementById('logoutBtn');
+			const walletAddressSpan = document.getElementById('walletAddress');
+			const walletInfoDiv = document.getElementById('walletInfo');
+
+			// Check if wallet is already connected
+			checkConnectedWallet();
+
+			// Connect Wallet Button
+			connectWalletBtn.addEventListener('click', connectWallet);
+
+			// Logout Button
+			logoutBtn.addEventListener('click', logoutWallet);
+
+			// Check if wallet is connected on page load
+			function checkConnectedWallet() {
+				const savedAddress = localStorage.getItem('walletAddress');
+				if (savedAddress) {
+					displayWalletInfo(savedAddress);
+				}
+			}
+
+			// Connect Wallet Function
+			async function connectWallet() {
+				if (typeof window.ethereum === 'undefined') {
+					alert('Please install MetaMask or another Ethereum wallet!');
+					return;
+				}
+
+				try {
+					// Request account access
+					const accounts = await window.ethereum.request({
+						method: 'eth_requestAccounts'
+					});
+
+					const address = accounts[0];
+					displayWalletInfo(address);
+					localStorage.setItem('walletAddress', address);
+
+					// Optional: Listen for account changes
+					window.ethereum.on('accountsChanged', (accounts) => {
+						if (accounts.length === 0) {
+							logoutWallet();
+						} else {
+							displayWalletInfo(accounts[0]);
+							localStorage.setItem('walletAddress', accounts[0]);
+						}
+					});
+
+					// Optional: Listen for chain changes
+					window.ethereum.on('chainChanged', () => {
+						window.location.reload();
+					});
+
+				} catch (error) {
+					console.error('Error connecting wallet:', error);
+					alert('Error connecting wallet. Please try again.');
+				}
+			}
+
+			// Display Wallet Info
+			function displayWalletInfo(address) {
+				const shortAddress = `${address.substring(0, 6)}...${address.substring(address.length - 4)}`;
+				walletAddressSpan.textContent = shortAddress;
+				walletInfoDiv.style.display = 'block';
+				connectWalletBtn.style.display = 'none';
+			}
+
+			// Logout Wallet
+			function logoutWallet() {
+				localStorage.removeItem('walletAddress');
+				walletInfoDiv.style.display = 'none';
+				connectWalletBtn.style.display = 'inline-block';
+			}
+		});
+       
+
+	
+	</script>
+	</body>
+</html>
